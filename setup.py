@@ -1,22 +1,28 @@
 # setup_migrations.py
+import argparse
 import os
 
-os.makedirs("myapp/migrations", exist_ok=True)
+parser = argparse.ArgumentParser(description="Set up a Django app with migrations.")
+parser.add_argument("app_name", help="Name of the Django app to create")
+args = parser.parse_args()
+app = args.app_name
 
-open("myapp/__init__.py", "w").close()
-open("myapp/migrations/__init__.py", "w").close()
+os.makedirs(f"{app}/migrations", exist_ok=True)
 
-open("myapp/models.py", "w").write("from django.db import models\n")
+open(f"{app}/__init__.py", "w").close()
+open(f"{app}/migrations/__init__.py", "w").close()
 
-open("settings.py", "w").write("""\
+open(f"{app}/models.py", "w").write("from django.db import models\n")
+
+open("settings.py", "w").write(f"""\
 SECRET_KEY = "change-me"
-INSTALLED_APPS = ["myapp"]
-DATABASES = {
-    "default": {
+INSTALLED_APPS = ["{app}"]
+DATABASES = {{
+    "default": {{
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": "db.sqlite3",
-    }
-}
+    }}
+}}
 """)
 
 open("manage.py", "w").write("""\
@@ -32,5 +38,5 @@ if __name__ == "__main__":
 """)
 
 print(
-    "Done. Edit myapp/models.py then run: python manage.py makemigrations && python manage.py migrate"
+    f"Done. Edit {app}/models.py then run: python manage.py makemigrations && python manage.py migrate"
 )
