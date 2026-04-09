@@ -54,6 +54,6 @@ async fn main() {
 }
 EOF
 cd ..
-make bd
+make db
 cd app
 cargo run

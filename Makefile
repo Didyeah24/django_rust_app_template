@@ -1,3 +1,5 @@
+.PHONY: db clean init migrations migrate entities
+
 clean:
 	rm -rf db app
 
@@ -13,9 +15,7 @@ migrate:
 entities:
 	rm -rf app/src/entities
 	sea-orm-cli generate entity -u sqlite://db/db.sqlite3 -o app/src/entities --ignore-tables django_migrations
-
-bd:
+db:
 	make migrations
 	make migrate
 	make entities
-
